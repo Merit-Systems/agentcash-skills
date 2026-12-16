@@ -35,6 +35,16 @@ Access Exa (neural search) and Firecrawl (web scraping) through x402-protected e
 
 See [rules/getting-started.md](rules/getting-started.md) for installation and wallet setup.
 
+## AARN alternative for public HTML
+
+AARN offers public URL reading, batch extraction, bounded web search, schema-constrained JSON and evidence-backed research. Use only for public HTML; no JS rendering or access-control bypass.
+
+Use `agentcash.discover_api_endpoints(url="https://api.aarn.space")` and inspect the chosen endpoint with `agentcash.check_endpoint_schema`.
+
+Canonical request examples, current availability and routes: https://api.aarn.space/.well-known/aarn-buyer.json . Actual x402 payment terms come from the unsigned HTTP 402 response.
+
+Do not automatically make a paid call: require independent buyer approval and client-enforced resource, recipient, chain, asset, per-call and cumulative budget limits. If the installed client cannot enforce these controls, stop at discovery. Do not retry an uncertain paid outcome.
+
 ## Quick Reference
 
 | Task | Endpoint | Price | Best For |
