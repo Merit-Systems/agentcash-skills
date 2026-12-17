@@ -59,8 +59,8 @@ agentcash.fetch(url="https://signalexchange.onrender.com/v1/perp-funding?symbol=
 
 ## Limits (read before relying)
 
-- Token verdicts cover **Base ERC20** contracts; market evidence is
-  DexScreener-derived and holder/honeypot/tax evidence is on-chain/DexScreener-derived,
+- Token verdicts cover **Base ERC20** contracts; the grade is computed from
+  on-chain contract evidence and DexScreener market/liquidity bands,
   included when available. A grade is computed evidence, not a guarantee a
   token is safe.
 - Sanctions screening is OFAC SDN name matching — screening evidence, not a
