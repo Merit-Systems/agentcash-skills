@@ -6,7 +6,7 @@ description: |
   Use before buying/integrating an unfamiliar Base token, before paying an
   unfamiliar company or wallet, when screening vendor/customer name lists, or
   when polling crowded perp positioning in a trading loop. Origin:
-  signalexchange.onrender.com. TRIGGERS: token verdict, honeypot, rug pull,
+  signalexchange.onrender.com. TRIGGERS: token verdict, liquidity band, rug pull,
   token safety, safe to transact, counterparty check, sanctions, OFAC, SDN,
   perp funding, funding rate, whale transfers, wallet activity.
 metadata:
@@ -29,11 +29,11 @@ first if unsure: `agentcash.discover_api_endpoints(url="https://signalexchange.o
 
 | Task | Endpoint | Price |
 |---|---|---|
-| Token safety verdict (liquidity, holders, honeypot, tax, grade) | `GET https://signalexchange.onrender.com/v1/token-verdict?address=<base-erc20>` | $0.005 |
+| Token safety verdict (on-chain/DexScreener liquidity & market bands, grade) | `GET https://signalexchange.onrender.com/v1/token-verdict?address=<base-erc20>` | $0.005 |
 | Token price/liquidity loop primitive | `GET https://signalexchange.onrender.com/v1/token-price?address=<base-erc20>` | $0.002 |
 | Counterparty safe-to-transact verdict (LEI + OFAC + federal awards) | `GET https://signalexchange.onrender.com/v1/safe-to-transact?name=<company legal name>` | $0.05 |
 | Batch OFAC SDN screening, up to 10 names | `GET https://signalexchange.onrender.com/v1/sanctions-batch?names=<A,B,...>` | $0.01 |
-| Perp funding extremes / crowded positioning (Hyperliquid) | `GET https://signalexchange.onrender.com/v1/perp-funding?symbol=ALL` | $0.005 |
+| Perp funding extremes / crowded positioning (GMX) | `GET https://signalexchange.onrender.com/v1/perp-funding?symbol=ALL` | $0.005 |
 | Wallet activity before trusting an address | `GET https://signalexchange.onrender.com/v1/wallet-activity?address=<base-address>` | $0.01 |
 | Large USDC whale flow on Base | `GET https://signalexchange.onrender.com/v1/whale-transfers?min=10000` | $0.01 |
 | Gas timing before a transaction | `GET https://signalexchange.onrender.com/v1/gas-network?chain=base` | $0.002 |
@@ -60,12 +60,12 @@ agentcash.fetch(url="https://signalexchange.onrender.com/v1/perp-funding?symbol=
 ## Limits (read before relying)
 
 - Token verdicts cover **Base ERC20** contracts; market evidence is
-  DexScreener-derived and holder/honeypot/tax evidence is GoPlus-derived,
+  DexScreener-derived and holder/honeypot/tax evidence is on-chain/DexScreener-derived,
   included when available. A grade is computed evidence, not a guarantee a
   token is safe.
 - Sanctions screening is OFAC SDN name matching — screening evidence, not a
   compliance clearance. Safe-to-transact combines LEI identity, sanctions
   and federal-award evidence; it is not a compliance guarantee.
-- Perp funding is Hyperliquid-derived signal, not investment advice.
+- Perp funding is GMX-derived signal, not investment advice.
 - Failed (non-2xx) requests are not charged. Prices above are the live
   list prices; the 402 challenge is authoritative.
