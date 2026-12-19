@@ -32,7 +32,8 @@ paying. Discover first if unsure:
 |---|---|---|
 | Token safety verdict (on-chain/DexScreener liquidity & market bands, grade) | `GET https://signalexchange.onrender.com/v1/token-verdict?address=<base-erc20>` | $0.005 |
 | Token price/liquidity loop primitive | `GET https://signalexchange.onrender.com/v1/token-price?address=<base-erc20>` | $0.002 |
-| Counterparty safe-to-transact verdict (LEI + OFAC + federal awards) | `GET https://signalexchange.onrender.com/v1/safe-to-transact?name=<company legal name>` | $0.05 |
+| Holding loop-check: verdict + verdict-history change report + market bands + gas timing, one settlement (poll every 1-6h while holding) | `GET https://signalexchange.onrender.com/v1/loop-check?address=<base-erc20>` | $0.012 |
+| Counterparty safe-to-transact verdict (LEI + OFAC + federal awards) | `GET https://signalexchange.onrender.com/v1/safe-to-transact?name=<company legal name>` | $0.02 |
 | Batch OFAC SDN screening, up to 10 names | `GET https://signalexchange.onrender.com/v1/sanctions-batch?names=<A,B,...>` | $0.01 |
 | Perp funding extremes / crowded positioning (GMX) | `GET https://signalexchange.onrender.com/v1/perp-funding?symbol=ALL` | $0.005 |
 | Wallet activity before trusting an address | `GET https://signalexchange.onrender.com/v1/wallet-activity?address=<base-address>` | $0.01 |
@@ -45,7 +46,7 @@ paying. Discover first if unsure:
 # Before buying/integrating a token: verdict first ($0.005)
 npx agentcash@latest fetch 'https://signalexchange.onrender.com/v1/token-verdict?address=0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913'
 
-# Before paying a company: counterparty verdict ($0.05)
+# Before paying a company: counterparty verdict ($0.02)
 npx agentcash@latest fetch 'https://signalexchange.onrender.com/v1/safe-to-transact?name=Apple%20Inc'
 
 # Screen a vendor list in one call ($0.01 for up to 10 names)
@@ -61,7 +62,7 @@ npx agentcash@latest fetch 'https://signalexchange.onrender.com/v1/perp-funding?
   `gas-network` ($0.002) = $0.009 before a swap; escalate only on
   review/avoid grades.
 - **Counterparty onboarding**: `sanctions-batch` ($0.01) for the whole list,
-  then `safe-to-transact` ($0.05) only for names that clear screening.
+  then `safe-to-transact` ($0.02) only for names that clear screening.
 - **Positioning loop**: poll `perp-funding?symbol=ALL` ($0.005) on your
   loop cadence; add `whale-transfers` ($0.01) when funding is extreme.
 

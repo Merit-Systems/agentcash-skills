@@ -2,7 +2,7 @@
 
 1. Check your AgentCash wallet balance: `npx agentcash@latest balance`
    (fund with `npx agentcash@latest fund` if it is 0).
-2. Discover the origin's full catalog (41 endpoints, live prices):
+2. Discover the origin's full catalog (42 endpoints, live prices):
    `npx agentcash@latest discover https://signalexchange.onrender.com`
 3. Check a specific endpoint's schema/pricing before calling:
    `npx agentcash@latest check 'https://signalexchange.onrender.com/v1/token-verdict'`
